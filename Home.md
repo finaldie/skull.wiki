@@ -1,11 +1,11 @@
 - [Introduction](##Introduction)
  - [Background](##Background)
  - [Key Concepts](##Key Concepts)
- - [Performance Results](##Performance Results)
+ - [Performance](##Performance)
 - [Useful Links](##Useful Links)
 
 ##Introduction
-_Skull_ is a serving framework which can be fast to start, easy to maintain and high productivity to development.
+_Skull_ is a serving framework which can be fast to start, easy to maintain and high productivity for development.
 
 ### Background
 People is hard to understand the program, and especially when the code become complex and huge, it just like a big black box, and no one knows how it works, it would become un-maintainable since no one can see it clearly even the basic workflow.
@@ -22,7 +22,7 @@ And also, it provides the following key features for users who want to build a p
 * Lockfree Environment
 * Native Monitoring
 * Native Async Network IO
-* Native Background IO
+* Native Background IO Job
 * Native Timer
 * Multi-Language Support (**_C/C++_**, **_Python_**)
 * Integrated with _Nginx_
@@ -32,7 +32,28 @@ And also, it provides the following key features for users who want to build a p
 ### Key Concepts
 There are also 3 major concepts in _Skull_: **Workflow**, **Module** and **Service**. Before using _Skull_, let's understand the core concepts first.
 
-### Performance Results
+#### Module
+_Module_ is a independent logic set, it defines what kind of data/things we should use/do in this step.
+
+#### Workflow
+_Workflow_ is more like a *transcation rules*, *oriented automator* or *pipeline*, it controls how the transcation works, execute the modules one by one until be finished. Multiple modules can be chosed to join in a workflow, and there also can be multiple workflows in _Skull_.
+Each _Workflow_ has its own _SharedData_, every _Module_ belongs to this _Workflow_ can read/write it.
+
+#### Service
+_Service_ is designed for managing the data, and provide a group of APIs to access the data. _Module_ can use these APIs to access/consume the data, then decide what you want to do. Also the _Service_ is shareable, it's highly recommended you to share your _Service_ to other *skull projects*, to make the world better.
+
+### Performance
+No one would care/adopt if _Skull_ has a bad system performance result, so let's see how the _Skull_ performs.
+
+#### Single Cpp Module
+#### A Cpp Module Calling a Service
+#### A Cpp Module Calling a Service(With EndPoint)
+#### Timer Job (Read)
+#### Timer Job (Write)
+#### Single Python Module
+#### A Python Module Calling a Service
+#### A Python Module Parsing Http Request
+
 
 ## Useful Links
 
