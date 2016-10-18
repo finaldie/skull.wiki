@@ -1,8 +1,8 @@
-- [Introduction](#Introduction)
- - [Background](#Background)
- - [Key Concepts](#Key-Concepts)
- - [Performance](#Performance)
-- [Useful Links](#Useful-Links)
+- [Introduction](#introduction)
+ - [Background](#background)
+ - [Key Concepts](#key-concepts)
+ - [Performance](#performance)
+- [Useful Links](#useful-links)
 
 ##Introduction
 _Skull_ is a serving framework which can be fast to start, easy to maintain and high productivity for development.
