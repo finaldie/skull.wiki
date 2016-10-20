@@ -42,6 +42,9 @@ Each _Workflow_ has its own _SharedData_, every _Module_ belongs to this _Workfl
 #### Service
 _Service_ is designed for managing the data, and provide a group of APIs to access the data. _Module_ can use these APIs to access/consume the data, then decide what you want to do. Also the _Service_ is shareable, it's highly recommended you to share your _Service_ to other *skull projects*, to make the world better.
 
+### Example of a Skull Application
+[[images/skull_high_level.png|alt=skull high level]]
+
 ### Performance
 No one would care/adopt if _Skull_ has a bad system performance result, so let's see how the _Skull_ performs.
 
