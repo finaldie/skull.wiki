@@ -54,7 +54,10 @@ No one would care/adopt if _Skull_ has a bad system performance result, so let's
 
 #### Single Cpp Module
 [[images/perf_cpp_module_only.png|alt=single cpp module]]
+
 #### A Cpp Module Calling a Service
+[[images/cpp_module_calling_service.png|alt=cpp module calling service]]
+
 #### A Cpp Module Calling a Service(With EndPoint)
 #### Timer Job (Read)
 #### Timer Job (Write)
