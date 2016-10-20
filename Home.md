@@ -80,7 +80,18 @@ No one would care/adopt if _Skull_ has a bad system performance result, so let's
 [[images/python_module_http_parsing.png|alt=python module http parsing]]
 
 ## Useful Links
-
+* [How To Start][3]
+* [How To Test][4]
+* [How to Deploy][5]
+* [Monitoring][6]
+* [API Doc - Cpp][7]
+* [API Doc - Python][8]
 
 [1]: https://developers.google.com/protocol-buffers/
 [2]: https://github.com/finaldie/final_libs
+[3]: https://github.com/finaldie/skull/wiki/How-To-Start
+[4]: https://github.com/finaldie/skull/wiki/How-To-Test
+[5]: https://github.com/finaldie/skull/wiki/How-To-Deploy
+[6]: https://github.com/finaldie/skull/wiki/Monitoring
+[7]: https://github.com/finaldie/skull/wiki/API-Doc-:-Cpp
+[8]: https://github.com/finaldie/skull/wiki/API-Doc-:-Python
