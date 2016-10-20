@@ -47,7 +47,7 @@ No one would care/adopt if _Skull_ has a bad system performance result, so let's
 
 * Testing Environment<br>
 
- Host  | CPU | Mem | NIC 
+ Role  | CPU | Mem | NIC 
 -------|-----|-----|-----
  perf client | 4 vcpus 2.3GHz | 8GB | 100 Mbps 
  **skull-engine**| 8 vcpus 2.3GHz | 16GB | 1Gbps 
