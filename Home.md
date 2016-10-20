@@ -46,6 +46,7 @@ _Service_ is designed for managing the data, and provide a group of APIs to acce
 No one would care/adopt if _Skull_ has a bad system performance result, so let's see how the _Skull_ performs.
 
 #### Single Cpp Module
+[[images/perf_cpp_module_only.png|alt=single cpp module]]
 #### A Cpp Module Calling a Service
 #### A Cpp Module Calling a Service(With EndPoint)
 #### Timer Job (Read)
