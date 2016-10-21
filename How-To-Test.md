@@ -70,9 +70,9 @@ int main(int argc, char** argv)
 
 The above test is mainly testing for the `TxnSharedData` since this one is the
 input/output of a module. So the flow is clear:
-1. Set the fake data in `TxnSharedData`
-1. Run module by calling `env.run()`
-1. Expect the changes of `TxnSharedData`
+  1. Set the fake data in `TxnSharedData`
+  1. Run module by calling `env.run()`
+  1. Expect the changes of `TxnSharedData`
 
 To run the unit test, run `skull build check` and `skull build valgrind-check`
 from your terminal.
@@ -123,9 +123,9 @@ int main(int argc, char** argv)
 ```
 
 From above, this test case is testing one service api, the flow is as following:
-1. Set a fake API request
-1. Run service by `utSvc.run(...)`
-1. Expect the API response is correct
+  1. Set a fake API request
+  1. Run service by `utSvc.run(...)`
+  1. Expect the API response is correct
 
 To run the unit test, run `skull build check` and `skull build valgrind-check`
 from your terminal.
@@ -194,13 +194,15 @@ post-verify:
 ```
 
 For this case, the flow is as following:
-1. In 'pre-run' step, it built the whole project, and deploy it to local
-1. In 'run' step, it started the skull project
-1. In 'verify' step, it validated:
-  * Response
-  * logs
-  * counters
-1. In 'post-verify' step, it cleaned up the program to keep the environment clear.
+  1. In 'pre-run' step, it built the whole project, and deploy it to local
+  1. In 'run' step, it started the skull project
+  1. In 'verify' step, it validated:
+    * Response
+    * logs
+    * counters
+  1. In 'post-verify' step, it cleaned up the program to keep the environment clear.
 
-The full output is like this:
+The full output is like this:<br>
 [![skull ft demo](http://g.recordit.co/blmQPVaIh0.gif)]()
+
+Have fun :)
