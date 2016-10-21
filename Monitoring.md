@@ -1,5 +1,5 @@
 ## Monitoring
-Monitoring is a huge works for us, in different level, we need totally different reporting with specific dimensions. _Skull_ natively support few methods for the monitoring:
+Monitoring is a huge and complex works for us, in different level, we need totally different reporting with specific dimensions. _Skull_ natively support few methods for the monitoring:
 * Logs
 * Counters
 * Runtime Status
