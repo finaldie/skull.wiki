@@ -65,7 +65,7 @@ After you created above, by default the skull project is a echo-back server, you
 [![skull demo 2](http://g.recordit.co/vSON9N6nuV.gif)]()
 
 ## Configuration
-When you created a skull project, the default project config is there: `$project/config/skull-config.yaml`, you would be tuning some flags if needed.
+When you created a skull project, the default project config is there: `$project/config/skull-config.yaml`, you would tune some flags if needed. (Run `skull config` will dump the config content as well)
 
 ```console
 thread_num: 1
@@ -114,3 +114,22 @@ transcation:
 Add your own counters into this file, then every time you run `skull build` or `skull common --metrics-gen`, the corresponding counter source file will be generated.
 
 ## Module/Service Config Items
+### Cpp Module Config
+The Module Configuration file is at `src/modules/$ModuleName/config/config.yaml`:
+```console
+> cat config.yaml
+test_item: 123
+test_rate: 1.0
+test_name: module
+test_bool: true
+```
+
+So, user can define their own config items there, and every time when run `skull build` or `skull common --config-gen`, _Skull_ would convert this raw config file to a Cpp source file, then user can use it easier without do a manual conversion.
+
+### Python Module Config
+The Module configuration file is at `src/modules/$ModuleName/config.yaml`, and python module support full functionality of yaml parsing, which means user can define a complex config if needed. And every time when run `skull build` or `skull common --config-gen`, _Skull_ would convert this raw config file to a python yaml Object be passed to `module_init` entry.
+
+### Cpp Service Config
+The service configuration file is at `src/services/$ServiceName/config/config.yaml`, everything is the same as the Cpp Module configuration.
+
+**Notes:** Currently _Skull_ do not support Python service due to performance issue.
