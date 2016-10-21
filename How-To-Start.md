@@ -65,7 +65,7 @@ After you created above, by default the skull project is a echo-back server, you
 [![skull demo 2](http://g.recordit.co/vSON9N6nuV.gif)]()
 
 ## Configuration
-When you created a skull project, the default project config is there: `$project/scripts/etc/skull-config.yaml`, you would be tuning some flags if needed.
+When you created a skull project, the default project config is there: `$project/config/skull-config.yaml`, you would be tuning some flags if needed.
 
 ```console
 thread_num: 1
@@ -88,5 +88,29 @@ languages: [cpp, py]
 ## max_fds: 65535
 ```
 
-## Counter/Metrics
+## Counter Definition File
+After you created a project, the counter definition file is at `$project/config/metrics.yaml`:
+
+```console
+final@ubuntu1404: ~/skull_tests/test>cat config/metrics.yaml
+module:
+    type: static
+    metrics:
+        request:
+            desc: module request counter
+        response:
+            desc: module response counter
+
+# every transcation have its own metrics
+transcation:
+    type: dynamic
+    metrics:
+        request:
+            desc: transcation request count
+        response:
+            desc: transcation response count
+```
+
+Add your own counters into this file, then every time you run `skull build` or `skull common --metrics-gen`, the corresponding counter source file will be generated.
+
 ## Module/Service Config Items
