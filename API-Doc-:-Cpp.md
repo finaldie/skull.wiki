@@ -23,10 +23,17 @@ Besides `module_init` and `module_release`, all other `module_` callbacks will p
 google::protobuf::Message& data();
 ``` 
 
+This API return the transaction shared data, user should convert it to the original type they defined or the behavior is undefined.
+
 ### Txn.status
 ```cpp
 Status status() const;
 ```
+
+This API return the status in currently, values are:
+* TXN_OK: No errors, everything is good.
+* TXN_ERROR: Error occurred, so user should prepare to construct error response then.
+* TXN_TIMEOUT: Timeout occurred if user configure a `timeout` item in `workflow`.
 
 ### Txn.iocall
 ```cpp
@@ -34,6 +41,14 @@ IOStatus iocall (const std::string& serviceName, const std::string& apiName, con
 IOStatus iocall (const std::string& serviceName, const std::string& apiName, const google::protobuf::Message& request, ApiCB cb);
 IOStatus iocall (const std::string& serviceName, const std::string& apiName, const google::protobuf::Message& request, int bioIdx, ApiCB cb);
 ```
+
+Use these APIs to initiate a IO call to a service.
+* When calling the `iocall` without `ApiCB` parameter, which means this is not a pending iocall, the workflow will continue run next module and won't pending on the iocall be finished.
+* When calling the `iocall` with `ApiCB` parameter, which means this is a pending iocall, the workflow won't run next until the iocall be finished, and the `ApiCB` will be triggered after that.
+* When calling the `iocall` with `ApiCB` and `bioIdx`, which means it's a pending iocall and it will be ran in a background IO thread(index is `bioIdx`). And for the `bioIdx`, the different value means:
+  - < 0 : Random pick up a background IO thread to run
+  - = 0 : Do not use background IO thread
+  - > 0 : Run on the index of background IO thread
 
 ## TxnData
 Header File: `skullcpp/txndata.h`.
