@@ -36,6 +36,7 @@ IOStatus iocall (const std::string& serviceName, const std::string& apiName, con
 ```
 
 ## TxnData
+Header File: `skullcpp/txndata.h`.
 
 ### TxnData.append
 ```cpp
@@ -44,17 +45,153 @@ void append(const std::string& data);
 ```
 
 ## Logger
+Header File: `skullcpp/logger.h`.<br>
+
+### Logger Macros
 ```cpp
-SKULLCPP_LOG_TRACE(msg)
-SKULLCPP_LOG_DEBUG(msg)
-SKULLCPP_LOG_INFO(code, msg)
-SKULLCPP_LOG_WARN(code, msg, suggestion)
-SKULLCPP_LOG_ERROR(code, msg, solution)
-SKULLCPP_LOG_FATAL(code, msg, solution)
+SKULLCPP_LOG_TRACE(msg);
+SKULLCPP_LOG_DEBUG(msg);
+SKULLCPP_LOG_INFO(code, msg);
+SKULLCPP_LOG_WARN(code, msg, suggestion);
+SKULLCPP_LOG_ERROR(code, msg, solution);
+SKULLCPP_LOG_FATAL(code, msg, solution);
 ```
 
+For trace and debug levels, there is no need to define a code for the logging, but for all other levels, user must define a unique code for each type of logging.<br>
+Additionally for _warn_, _error_ and _fatal_ levels, user also needs to write the suggestion/solution for the logging.
+
+Why need that? We saw a lot of log content contain too many useless information for the analysis or debugging, so force user write the right solution in right place is really useful when the problem happens.
+
 ## Service
+Header File: `skullcpp/service.h`.
+
+### Service.get
+```cpp
+ServiceData* get();
+const ServiceData* get() const;
+```
+
+### Service.set
+```cpp
+void set(ServiceData* data);
+```
+
+### Service.createJob
+```cpp
+int createJob(JobR, JobError) const;
+int createJob(uint32_t delayed, JobR, JobError) const;
+
+int createJob(JobNPR, JobNPError) const;
+int createJob(int bioIdx, JobNPR, JobNPError) const;
+int createJob(uint32_t delayed, JobNPR, JobNPError) const;
+int createJob(uint32_t delayed, int bioIdx, JobNPR, JobNPError) const;
+
+/********************************************************************/
+
+int createJob(JobW, JobError) const;
+int createJob(uint32_t delayed, JobW, JobError) const;
+
+int createJob(JobNPW, JobNPError) const;
+int createJob(int bioIdx, JobNPW, JobNPError) const;
+int createJob(uint32_t delayed, JobNPW, JobNPError) const;
+int createJob(uint32_t delayed, int bioIdx, JobNPW, JobNPError) const;
+```
+
+**Useful Macros:**
+```cpp
+// Use these macros to make a Service::Job easily, you still can use lambda
+//  instead of them
+#define skull_BindSvcJobR(f, ...) \
+    (skullcpp::Service::JobR) \
+    std::bind(f, std::placeholders::_1, std::placeholders::_2, ##__VA_ARGS__)
+
+#define skull_BindSvcJobW(f, ...) \
+    (skullcpp::Service::JobW) \
+    std::bind(f, std::placeholders::_1, std::placeholders::_2, ##__VA_ARGS__)
+
+#define skull_BindSvcJobError skull_BindSvcJobR
+
+#define skull_BindSvcJobNPR(f, ...) \
+    (skullcpp::Service::JobNPR) \
+    std::bind(f, std::placeholders::_1, ##__VA_ARGS__)
+
+#define skull_BindSvcJobNPW(f, ...) \
+    (skullcpp::Service::JobNPW) \
+    std::bind(f, std::placeholders::_1, ##__VA_ARGS__)
+
+#define skull_BindSvcJobNPError skull_BindSvcJobNPR
+```
+
+### ServiceApiData.request
+```cpp
+const google::protobuf::Message& request() const;
+```
+
+### ServiceApiData.response
+```cpp
+google::protobuf::Message& response() const;
+```
+
+### ServiceApiData.valid
+```cpp
+bool valid() const;
+```
 
 ## Endpoint
+Header File: `skullcpp/ep.h`.
+
+### EPClient.setType
+```cpp
+void setType(Type type);
+```
+
+### EPClient.setPort
+```cpp
+void setPort(in_port_t port);
+```
+
+### EPClient.setIP
+```cpp
+void setIP(const std::string& ip);
+```
+
+### EPClient.setTimeout
+```cpp
+void setTimeout(int timeout);
+```
+
+### EPClient.setUnpack
+```cpp
+void setUnpack(UnpackFn unpackFn);
+```
+
+### EPClient.send
+```cpp
+Status send(const Service&, const void* data, size_t dataSz, EpCb cb) const;
+Status send(const Service&, const std::string& data, EpCb cb) const;
+
+Status send(const Service&, const void* data, size_t dataSz, EpNPCb cb) const;
+Status send(const Service&, const std::string& data, EpNPCb cb) const;
+
+Status send(const Service&, const void* data, size_t dataSz) const;
+Status send(const Service&, const std::string& data) const;
+```
+
+**Useful Macros:**
+```cpp
+// Use these macro to make a unpack/epCb callback easily. And you still can use *lambda*
+//  instead of these
+#define skull_BindEpUnpack(f, ...) \
+    (skullcpp::EPClient::UnpackFn) \
+    std::bind(f, std::placeholders::_1, std::placeholders::_2, ##__VA_ARGS__)
+
+#define skull_BindEpCb(f, ...) \
+    (skullcpp::EPClient::EpCb) \
+    std::bind(f, std::placeholders::_1, std::placeholders::_2, ##__VA_ARGS__)
+
+#define skull_BindEpNPCb(f, ...) \
+    (skullcpp::EPClient::EpNPCb) \
+    std::bind(f, std::placeholders::_1, std::placeholders::_2, ##__VA_ARGS__)
+```
 
 ## UnitTest
