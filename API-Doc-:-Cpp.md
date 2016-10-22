@@ -50,14 +50,27 @@ Use these APIs to initiate a IO call to a service.
   - = 0 : Do not use background IO thread
   - > 0 : Run on the index of background IO thread
 
+Return value:
+The `IOStatus` be returned, and this is a enumeration type, handle it case by case:
+* OK
+* ERROR_SRVNAME: The input service name is incorrect
+* ERROR_APINAME: The input api name is incorrect
+* ERROR_STATE: The `iocall` cannot be called here
+* ERROR_BIO: The `bioIdx` parameter cannot find a valid background IO thread
+* ERROR_SRVBUSY: Service is busy right now, try it later
+
 ## TxnData
 Header File: `skullcpp/txndata.h`.
+
+`TxnData` is a parameter in `module_pack` phase, user use it to send the response back to the client.
 
 ### TxnData.append
 ```cpp
 void append(const void* data, size_t sz);
 void append(const std::string& data);
 ```
+
+Append raw `void*` data with specific `size` or just give a string data here. 
 
 ## Logger
 Header File: `skullcpp/logger.h`.<br>
