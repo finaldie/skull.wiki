@@ -195,3 +195,44 @@ Status send(const Service&, const std::string& data) const;
 ```
 
 ## UnitTest
+Header File: `skullcpp/txndata.h`.
+
+### UTModule.run
+```cpp
+bool run();
+```
+
+### UTModule.pushServiceCall
+```cpp
+bool pushServiceCall(const std::string& svcName, const std::string& apiName,
+                     const google::protobuf::Message& response);
+```
+
+### UTModule.popServiceCall
+```cpp
+const google::protobuf::Message* popServiceCall(const std::string& svcName,
+                                                const std::string& apiName);
+```
+
+
+### UTModule.setTxnSharedData
+```cpp
+void setTxnSharedData(const google::protobuf::Message&);
+```
+
+### UTModule.getTxnSharedData
+```cpp
+google::protobuf::Message& getTxnSharedData();
+const google::protobuf::Message& getTxnSharedData() const;
+```
+
+### UTService.run
+```cpp
+void run(const std::string& apiName, const google::protobuf::Message& req,
+         google::protobuf::Message& resp);
+```
+
+### UTService.name
+```cpp
+const std::string& name() const;
+```
