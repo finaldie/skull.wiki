@@ -248,12 +248,14 @@ Status send(const Service&, const void* data, size_t dataSz) const;
 Status send(const Service&, const std::string& data) const;
 ```
 
+Like the service job, endpoint send call also can be a pending or non-pending call, which means if initiate a pending endpoint call, then the service iocall completion will be deferred until the endpoint call be finished.
 
+And if user do not pass a endpoint callback here, the intent is initiating a _non-pending_ _request only_ endpoint call.
 
 **Useful Macros:**
+User can use these macro to make a unpack/epCb callback easily. And user still can use *lambda* instead.
+
 ```cpp
-// Use these macro to make a unpack/epCb callback easily. And you still can use *lambda*
-//  instead of these
 #define skull_BindEpUnpack(f, ...) \
     (skullcpp::EPClient::UnpackFn) \
     std::bind(f, std::placeholders::_1, std::placeholders::_2, ##__VA_ARGS__)
