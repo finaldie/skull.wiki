@@ -270,12 +270,23 @@ User can use these macro to make a unpack/epCb callback easily. And user still c
 ```
 
 ## UnitTest
-Header File: `skullcpp/txndata.h`.
+Header File: `skullcpp/unittest.h`.
+
+For _Cpp_ code, unit test is really really necessary, use it to detect basic logic error or memory corruption. The examples can refer to [How To Test][1]
+
+### UTModule Constructor
+```cpp
+UTModule(const std::string& moduleName, const std::string& idlName, const std::string& configName);
+```
+
+Create a UT Module with the _module name_, _transcation shared data IDL_ and _config file name_.
 
 ### UTModule.run
 ```cpp
 bool run();
 ```
+
+Start the testing for this module.
 
 ### UTModule.pushServiceCall
 ```cpp
@@ -283,17 +294,14 @@ bool pushServiceCall(const std::string& svcName, const std::string& apiName,
                      const google::protobuf::Message& response);
 ```
 
-### UTModule.popServiceCall
-```cpp
-const google::protobuf::Message* popServiceCall(const std::string& svcName,
-                                                const std::string& apiName);
-```
-
+If the module contain some service iocalls, to mock the service, we can use this API to create some fake iocall responses. The order of the response pushing should be the same as the module expected.
 
 ### UTModule.setTxnSharedData
 ```cpp
 void setTxnSharedData(const google::protobuf::Message&);
 ```
+
+This API is used for set the transaction shared data.
 
 ### UTModule.getTxnSharedData
 ```cpp
@@ -301,13 +309,21 @@ google::protobuf::Message& getTxnSharedData();
 const google::protobuf::Message& getTxnSharedData() const;
 ```
 
+Get the constant or mutable transaction shared data.
+
 ### UTService.run
 ```cpp
 void run(const std::string& apiName, const google::protobuf::Message& req,
          google::protobuf::Message& resp);
 ```
 
+Service testing is focus on the service api level, calling this API with _apiName_, _request message_ and an empty response message, then the response message will be filled by this service api logic. After that validate the _response message_ whether or not is as user expected.
+
 ### UTService.name
 ```cpp
 const std::string& name() const;
 ```
+
+Return the name of the service.
+
+[1]: https://github.com/finaldie/skull/wiki/How-To-Test
