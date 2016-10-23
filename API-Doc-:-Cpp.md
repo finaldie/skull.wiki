@@ -93,16 +93,22 @@ Why need that? We saw a lot of log content contain too many useless information 
 ## Service
 Header File: `skullcpp/service.h`.
 
+_Service_ is the data container, in generally user use it for data fetching/updating/calculation, etc. _Service_ is standalone, it cannot talk to other services, and _Module_ can talk to multiple services if needed.
+
 ### Service.get
 ```cpp
 ServiceData* get();
 const ServiceData* get() const;
 ```
 
+Get the constant or mutable service data.
+
 ### Service.set
 ```cpp
 void set(ServiceData* data);
 ```
+
+Set a service data into _Service_.
 
 ### Service.createJob
 ```cpp
@@ -125,10 +131,17 @@ int createJob(uint32_t delayed, JobNPW, JobNPError) const;
 int createJob(uint32_t delayed, int bioIdx, JobNPW, JobNPError) const;
 ```
 
+User can create a service job for reading or writing the data after a specific time(milliseconds). And this job also can be ran in background IO thread if it's with really complex/heavy calculation and no latency required. Also a service job can be a pending or non-pending job, which means a pending service job will defer the `iocall` to be finished until the service job be completed.
+
+Basically:
+* If user want to create pending job, use `JobR` or `JobW` to hold the function. If non-pending, use `JobNPR` or `JobNPW`.
+* If user want to create reading job, use `JobR` or `JobNPR`. For writing job, use `JobW` or `JobNPW`.
+* Pass the `delayed`(unit millisecond) and `bioIdx` if needed.
+
 **Useful Macros:**
+Use these macros to make a Service::Job easier, but user still can use _lambda_ instead
+
 ```cpp
-// Use these macros to make a Service::Job easily, you still can use lambda
-//  instead of them
 #define skull_BindSvcJobR(f, ...) \
     (skullcpp::Service::JobR) \
     std::bind(f, std::placeholders::_1, std::placeholders::_2, ##__VA_ARGS__)
@@ -155,43 +168,73 @@ int createJob(uint32_t delayed, int bioIdx, JobNPW, JobNPError) const;
 const google::protobuf::Message& request() const;
 ```
 
+The `ServiceApiData` is used in _EPClient_ callback, when got a endpoint response, then the endpoint callback will be triggered, which include this `ServiceApiData`, user could use it to access the original service iocall's data, like the request or response.
+
+Here, this API return the service iocall's request message.
+
 ### ServiceApiData.response
 ```cpp
 google::protobuf::Message& response() const;
 ```
+
+This API return the service iocall's response message, user could change it if needed.
 
 ### ServiceApiData.valid
 ```cpp
 bool valid() const;
 ```
 
+Return whether this object is valid.
+
 ## Endpoint
 Header File: `skullcpp/ep.h`.
+
+Endpoint client is used for communicating to a 3rd server, user can specific use `TCP` or `UDP` transportation protocol. Each endpoint client will hold a tcp connection (for UDP no need), and the working model is **request only** or **request-response**, it's like a ATM machine, insert a card, then get the money, and we cannot get money without insert a card.
 
 ### EPClient.setType
 ```cpp
 void setType(Type type);
 ```
 
+Set `TCP` or `UDP` for this endpoint client.
+
 ### EPClient.setPort
 ```cpp
 void setPort(in_port_t port);
 ```
+
+Set target port for the connection.
 
 ### EPClient.setIP
 ```cpp
 void setIP(const std::string& ip);
 ```
 
+Set a Internet Protocol address (IPv4 only currently)
+
 ### EPClient.setTimeout
 ```cpp
 void setTimeout(int timeout);
 ```
 
+Set a timeout (unit millisecond) for the client, it's used for sending and receiving data phase.
+
 ### EPClient.setUnpack
 ```cpp
 void setUnpack(UnpackFn unpackFn);
 ```
+
+Set a `Unpack Function` to parse the response if needed, the prototype of this function is:
+```cpp
+ssize_t ep_unpack(const void* data, size_t len);
+```
+
+Return values:
+* < 0: Error occurred
+* = 0: The response data has not finished yet
+* > 0: The return value means the bytes should be consumed, and the response data has been finished.
+
+If the return value > 0, then the endpoint callback will be triggered by then.
 
 ### EPClient.send
 ```cpp
@@ -204,6 +247,8 @@ Status send(const Service&, const std::string& data, EpNPCb cb) const;
 Status send(const Service&, const void* data, size_t dataSz) const;
 Status send(const Service&, const std::string& data) const;
 ```
+
+
 
 **Useful Macros:**
 ```cpp
