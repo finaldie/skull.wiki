@@ -99,4 +99,4 @@ No one would care/adopt if _Skull_ has a bad system performance result, so let's
 [6]: https://github.com/finaldie/skull/wiki/Monitoring
 [7]: https://github.com/finaldie/skull/wiki/API-Doc-:-Cpp
 [8]: https://github.com/finaldie/skull/wiki/API-Doc-:-Python
-[9]: https://github.com/finaldie/skull/wiki/How-to-Integrate-with-Nginx
+[9]: https://github.com/finaldie/skull/wiki/Integrate-with-Nginx
