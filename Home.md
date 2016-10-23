@@ -89,6 +89,7 @@ No one would care/adopt if _Skull_ has a bad system performance result, so let's
 * [Monitoring][6]
 * [API Doc - Cpp][7]
 * [API Doc - Python][8]
+* [Integrate with Nginx][9]
 
 [1]: https://developers.google.com/protocol-buffers/
 [2]: https://github.com/finaldie/final_libs
@@ -98,3 +99,4 @@ No one would care/adopt if _Skull_ has a bad system performance result, so let's
 [6]: https://github.com/finaldie/skull/wiki/Monitoring
 [7]: https://github.com/finaldie/skull/wiki/API-Doc-:-Cpp
 [8]: https://github.com/finaldie/skull/wiki/API-Doc-:-Python
+[9]: https://github.com/finaldie/skull/wiki/How-to-Integrate-with-Nginx
