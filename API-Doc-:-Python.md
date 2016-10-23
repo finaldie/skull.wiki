@@ -11,9 +11,13 @@ Indexes:
 API Module: `skullpy.txn`
 
 ### Txn.data()
-
+Return the transaction shared data, this data has been converted to the correct type already.
 
 ### Txn.status()
+This API return the status in currently, values are:
+* TXN_OK: No errors, everything is good.
+* TXN_ERROR: Error occurred, so user should prepare to construct error response then.
+* TXN_TIMEOUT: Timeout occurred if user configure a `timeout` item in `workflow`.
 
 ### Txn.iocall(service_name, api_name, request_msg, bio_idx=None, api_cb=None)
 
