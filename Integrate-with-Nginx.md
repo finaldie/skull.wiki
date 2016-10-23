@@ -1,6 +1,9 @@
 ## Background
 In some cases, user have to handle the http request/response, _Skull_ is not a full feature set of `http` service, since the HTTP standard is complex and with multi-version exist, a better idea is let the professional http service (like `Nginx`) to handle the complex stuff, and convert it a http/1.0 request to _Skull_.
 
+### Quick Demo
+[![skull with nginx](http://g.recordit.co/5iVgjLARQM.gif)]()
+
 ## How to
 ### Setup Nginx
 For example in _Ubuntu14.04_, after installing the `Nginx`, open its config file at `/etc/nginx/sites-available/default`, then put the following into global section:
@@ -63,8 +66,5 @@ skull start
 ```
 
 Now, use `curl -v "http://localhost/test?a=1"` to test it :) 
-
-### Quick Demo
-[![skull with nginx](http://g.recordit.co/5iVgjLARQM.gif)]()
 
 [1]: https://github.com/finaldie/skull/blob/master/src/user-py/share/module_http.py
