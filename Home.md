@@ -8,7 +8,9 @@
 _Skull_ is a serving framework, it can start fast, has high development productivity and is easy to maintain.
 
 ### Background
-Usually it's hard for people to understand the complex program, especially when the code become more complex and huge, it's just like a big black box, and no one knows how it works, it would become un-maintainable since no one can see it clearly, even a basic workflow. Imagine that, how could a programmer figure out the basic workflow of a complex program without documentation in 5 minutes?
+To start a new project, we usually need to read tons of documentations of the chosen framework/tech stack, then decide whether to use it and how to use it. It may take a week or more for a newbie, even for an expert, it sometimes still needs a batch of trivial efforts to build it from a scratch. It's really a terrible experience for us. Life is short, let's save the time on the most important things instead.
+
+Besides, it's hard for people to understand the complex program, especially when the code become more complex and huge, it's just like a big black box, and no one knows how it works, it would become un-maintainable since no one can see it clearly, even a basic workflow. Imagine that, how could a programmer figure out the basic workflow of a complex program without documentation in 5 minutes?
 
 Under this situation, _Skull_ was born to solve those kinds of problems. It's based on [Google Protobuf][1] and [Flibs][2], target to _Linux_ platform. _Skull_ is consist of 3 components:
  * **skull-core**
