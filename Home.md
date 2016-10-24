@@ -5,17 +5,17 @@
 - [Useful Links](#useful-links)
 
 ##Introduction
-_Skull_ is a serving framework which can be fast to start, easy to maintain and high productivity for development.
+_Skull_ is a serving framework, it can start fast, has high development productivity and is easy to maintain.
 
 ### Background
-People is hard to understand the program, and especially when the code become complex and huge, it just like a big black box, and no one knows how it works, it would become un-maintainable since no one can see it clearly even the basic workflow.
+Usually it's hard for people to understand the complex program, especially when the code become more complex and huge, it's just like a big black box, and no one knows how it works, it would become un-maintainable since no one can see it clearly, even a basic workflow. Imagine that, how could a programmer figure out the basic workflow of a complex program without documentation in 5 minutes?
 
-Under this situation, _Skull_ was born to try to solve those problems. It's based on [Google Protobuf][1] and [Flibs][2], target to _Linux_ platform. And _Skull_ is compose of 3 components:
+Under this situation, _Skull_ was born to solve those kinds of problems. It's based on [Google Protobuf][1] and [Flibs][2], target to _Linux_ platform. _Skull_ is consist of 3 components:
  * **skull-core**
  * **skull-user-api**
  * **skull-project-management-scripts**
 
-And also, it provides the following key features for users who want to build a project easily:
+And, it provides the following key features for users who want to build a project easily:
 * Modular Development Environment
 * Project Management
 * Processize
@@ -38,13 +38,13 @@ _Module_ is a independent logic set, it defines what kind of data/things we shou
 [[images/skull_concept_module.png|alt=skull concept module]]
 
 #### Workflow
-_Workflow_ is more like a *transcation rules*, *oriented automator* or *pipeline*, it controls how the transcation works, execute the modules one by one until be finished. Multiple modules can be chosed to join in a workflow, and there also can be multiple workflows in _Skull_.
+_Workflow_ is more like a *transaction rules*, *oriented automator* or *pipeline*, it controls how the transaction works, execute the modules one by one until be finished. Multiple modules can be chosen to join in a workflow, and there also can be multiple workflows in _Skull_.
 Each _Workflow_ has its own _SharedData_, every _Module_ belongs to this _Workflow_ can read/write it.
 
 [[images/skull_concept_workflow.png|alt=skull concept workflow]]
 
 #### Service
-_Service_ is designed for managing the data, and provide a group of APIs to access the data. _Module_ can use these APIs to access/consume the data, then decide what you want to do. Also the _Service_ is shareable, it's highly recommended you to share your _Service_ to other *skull projects*, to make the world better.
+_Service_ is designed for managing the data, and provide a group of APIs to access the data. _Module_ can use these APIs to access/consume the data, then decide what you want to do. Also the _Service_ is shareable, it's highly recommended that user to share their _Service_ to other *skull projects*, to make the world better.
 
 [[images/skull_concept_service.png|alt=skull concept service]]
 
@@ -52,7 +52,7 @@ _Service_ is designed for managing the data, and provide a group of APIs to acce
 [[images/skull_high_level.png|alt=skull high level]]
 
 ### Performance
-No one would care/adopt if _Skull_ has a bad system performance result, so let's see how the _Skull_ performs.
+No one would care/adopt a program, if it has a bad system performance result, so let's see how the _Skull_ performs.
 
 * Testing Environment<br>
 
@@ -62,7 +62,7 @@ No one would care/adopt if _Skull_ has a bad system performance result, so let's
  **skull-engine**| 8 vcpus 2.3GHz | 16GB | 1Gbps 
 
 * Hard KPI
- * The response _Latency_ must lower than **50** milliseconds
+ * The response _Latency_ must be lower than **50** milliseconds
 
 #### Single Cpp Module
 [[images/perf_cpp_module_only.png|alt=single cpp module]]
