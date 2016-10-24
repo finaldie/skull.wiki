@@ -23,7 +23,7 @@ Besides `module_init` and `module_release`, all other `module_` callbacks will p
 google::protobuf::Message& data();
 ``` 
 
-This API return the transaction shared data, user should convert it to the original type they defined or the behavior is undefined.
+This API return the transaction shared data, users should convert it to the original type they defined or the behavior is undefined.
 
 ### Txn.status
 ```cpp
@@ -32,8 +32,8 @@ Status status() const;
 
 This API return the status in currently, values are:
 * TXN_OK: No errors, everything is good.
-* TXN_ERROR: Error occurred, so user should prepare to construct error response then.
-* TXN_TIMEOUT: Timeout occurred if user configure a `timeout` item in `workflow`.
+* TXN_ERROR: Error occurred, so users should prepare to construct error response then.
+* TXN_TIMEOUT: Timeout occurred if users configure a `timeout` item in `workflow`.
 
 ### Txn.iocall
 ```cpp
@@ -62,7 +62,7 @@ The `IOStatus` be returned, and this is a enumeration type, handle it case by ca
 ## TxnData
 Header File: `skullcpp/txndata.h`.
 
-`TxnData` is a parameter in `module_pack` phase, user use it to send the response back to the client.
+`TxnData` is a parameter in `module_pack` phase, users use it to send the response back to the client.
 
 ### TxnData.append
 ```cpp
@@ -85,15 +85,15 @@ SKULLCPP_LOG_ERROR(code, msg, solution);
 SKULLCPP_LOG_FATAL(code, msg, solution);
 ```
 
-For trace and debug levels, there is no need to define a code for the logging, but for all other levels, user must define a unique code for each type of logging.<br>
-Additionally for _warn_, _error_ and _fatal_ levels, user also needs to write the suggestion/solution for the logging.
+For trace and debug levels, there is no need to define a code for the logging, but for all other levels, users must define a unique code for each type of logging.<br>
+Additionally for _warn_, _error_ and _fatal_ levels, users also needs to write the suggestion/solution for the logging.
 
-Why need that? We saw a lot of log content contain too many useless information for the analysis or debugging, so force user write the right solution in right place is really useful when the problem happens.
+Why need that? We saw a lot of log content contain too many useless information for the analysis or debugging, so force users write the right solution in right place is really useful when the problem happens.
 
 ## Service
 Header File: `skullcpp/service.h`.
 
-_Service_ is the data container, in generally user use it for data fetching/updating/calculation, etc. _Service_ is standalone, it cannot talk to other services, and _Module_ can talk to multiple services if needed.
+_Service_ is the data container, in generally users use it for data fetching/updating/calculation, etc. _Service_ is standalone, it cannot talk to other services, and _Module_ can talk to multiple services if needed.
 
 ### Service.get
 ```cpp
@@ -131,15 +131,15 @@ int createJob(uint32_t delayed, JobNPW, JobNPError) const;
 int createJob(uint32_t delayed, int bioIdx, JobNPW, JobNPError) const;
 ```
 
-User can create a service job for reading or writing the data after a specific time(milliseconds). And this job also can be ran in background IO thread if it's with really complex/heavy calculation and no latency required. Also a service job can be a pending or non-pending job, which means a pending service job will defer the `iocall` to be finished until the service job be completed.
+Users can create a service job for reading or writing the data after a specific time(milliseconds). And this job also can be ran in background IO thread if it's with really complex/heavy calculation and no latency required. Also a service job can be a pending or non-pending job, which means a pending service job will defer the `iocall` to be finished until the service job be completed.
 
 Basically:
-* If user want to create pending job, use `JobR` or `JobW` to hold the function. If non-pending, use `JobNPR` or `JobNPW`.
-* If user want to create reading job, use `JobR` or `JobNPR`. For writing job, use `JobW` or `JobNPW`.
+* If users want to create pending job, use `JobR` or `JobW` to hold the function. If non-pending, use `JobNPR` or `JobNPW`.
+* If users want to create reading job, use `JobR` or `JobNPR`. For writing job, use `JobW` or `JobNPW`.
 * Pass the `delayed`(unit millisecond) and `bioIdx` if needed.
 
 **Useful Macros:**
-Use these macros to make a Service::Job easier, but user still can use _lambda_ instead
+Use these macros to make a Service::Job easier, but users still can use _lambda_ instead
 
 ```cpp
 #define skull_BindSvcJobR(f, ...) \
@@ -168,7 +168,7 @@ Use these macros to make a Service::Job easier, but user still can use _lambda_ 
 const google::protobuf::Message& request() const;
 ```
 
-The `ServiceApiData` is used in _EPClient_ callback, when got a endpoint response, then the endpoint callback will be triggered, which include this `ServiceApiData`, user could use it to access the original service iocall's data, like the request or response.
+The `ServiceApiData` is used in _EPClient_ callback, when got a endpoint response, then the endpoint callback will be triggered, which include this `ServiceApiData`, users could use it to access the original service iocall's data, like the request or response.
 
 Here, this API return the service iocall's request message.
 
@@ -177,7 +177,7 @@ Here, this API return the service iocall's request message.
 google::protobuf::Message& response() const;
 ```
 
-This API return the service iocall's response message, user could change it if needed.
+This API return the service iocall's response message, users could change it if needed.
 
 ### ServiceApiData.valid
 ```cpp
@@ -189,7 +189,7 @@ Return whether this object is valid.
 ## Endpoint
 Header File: `skullcpp/ep.h`.
 
-Endpoint client is used for communicating to a 3rd server, user can specific use `TCP` or `UDP` transportation protocol. Each endpoint client will hold a tcp connection (for UDP no need), and the working model is **request only** or **request-response**, it's like a ATM machine, insert a card, then get the money, and we cannot get money without insert a card.
+Endpoint client is used for communicating to a 3rd server, users can specific use `TCP` or `UDP` transportation protocol. Each endpoint client will hold a tcp connection (for UDP no need), and the working model is **request only** or **request-response**, it's like a ATM machine, insert a card, then get the money, and we cannot get money without insert a card.
 
 ### EPClient.setType
 ```cpp
@@ -250,10 +250,10 @@ Status send(const Service&, const std::string& data) const;
 
 Like the service job, endpoint send call also can be a pending or non-pending call, which means if initiate a pending endpoint call, then the service iocall completion will be deferred until the endpoint call be finished.
 
-And if user do not pass a endpoint callback here, the intent is initiating a _non-pending_ _request only_ endpoint call.
+And if users do not pass a endpoint callback here, the intent is initiating a _non-pending_ _request only_ endpoint call.
 
 **Useful Macros:**
-User can use these macro to make a unpack/epCb callback easily. And user still can use *lambda* instead.
+Users can use these macro to make a unpack/epCb callback easily. And users still can use *lambda* instead.
 
 ```cpp
 #define skull_BindEpUnpack(f, ...) \
@@ -317,7 +317,7 @@ void run(const std::string& apiName, const google::protobuf::Message& req,
          google::protobuf::Message& resp);
 ```
 
-Service testing is focus on the service api level, calling this API with _apiName_, _request message_ and an empty response message, then the response message will be filled by this service api logic. After that validate the _response message_ whether or not is as user expected.
+Service testing is focus on the service api level, calling this API with _apiName_, _request message_ and an empty response message, then the response message will be filled by this service api logic. After that validate the _response message_ whether or not is as users expected.
 
 ### UTService.name
 ```cpp
