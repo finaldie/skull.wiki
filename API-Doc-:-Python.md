@@ -21,15 +21,15 @@ Return the transaction shared data, this data has been converted to the correct 
 ### Txn.status()
 This API return the status in currently, values are:
 * TXN_OK: No errors, everything is good.
-* TXN_ERROR: Error occurred, so user should prepare to construct error response then.
-* TXN_TIMEOUT: Timeout occurred if user configure a `timeout` item in `workflow`.
+* TXN_ERROR: Error occurred, so users should prepare to construct error response then.
+* TXN_TIMEOUT: Timeout occurred if users configure a `timeout` item in `workflow`.
 
 ### Txn.iocall(service_name, api_name, request_msg, bio_idx=None, api_cb=None)
 
 ## TxnData
 API Module: `skullpy.txndata`
 
-`TxnData` is a parameter in `module_pack` stage, user use it to send the response back to the client.
+`TxnData` is a parameter in `module_pack` stage, users use it to send the response back to the client.
 
 ### TxnData.append(data)
 Append a bytes/string data to the response, which will be send back to client then.
@@ -59,12 +59,12 @@ Example code can be found [here][1]
 Construct a http request object with the raw input HTTP content data.
 
 ### http.Request.parse()
-After construct the request object, then call this API to parse it to a _WebOb_ Request object, then user can use it to get the http data very easily.
+After construct the request object, then call this API to parse it to a _WebOb_ Request object, then users can use it to get the http data very easily.
 
 ### http.Request.getEnv()
 In case some users want to get the `environ` variable which be used for constructing the request object, this API would return that for the purpose.
 
 ### http.Response.getFullContent()
-After user handling all the logic, and want to construct a http response sending back to client, create the `http.Response` object, and add the http content, then call this API to get a full string http response content. Next call `txndata.append(data)` to send it back.
+After users handling all the logic, and want to construct a http response sending back to client, create the `http.Response` object, and add the http content, then call this API to get a full string http response content. Next call `txndata.append(data)` to send it back.
 
 [1]: https://github.com/finaldie/skull/blob/master/src/user-py/share/module_http.py
