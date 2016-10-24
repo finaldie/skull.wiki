@@ -1,12 +1,12 @@
 ## Background
-In some cases, user have to handle the http request/response, _Skull_ is not a full feature set of `http` service, since the HTTP standard is complex and with multi-version exist, a better idea is let the professional http service (like `Nginx`) to handle the complex stuff, and convert it a http/1.0 request to _Skull_.
+In some cases, users have to handle the http request/response, _Skull_ is not a full feature set of `http` service, since the HTTP standard is complex and with multi-versions exist, a better idea is to let the professional http service (like `Nginx`) to handle the complex stuff, and convert it a http/1.0 request to _Skull_.
 
 ### Quick Demo
 [![skull with nginx](http://g.recordit.co/5iVgjLARQM.gif)]()
 
 ## How to
 ### Setup Nginx
-For example in _Ubuntu14.04_, after installing the `Nginx`, open its config file at `/etc/nginx/sites-available/default`, then put the following into global section:
+For example, in _Ubuntu14.04_, after installing the `Nginx`, open its config file at `/etc/nginx/sites-available/default`, then put the following into global section:
 ```
 upstream backend {
         server 127.0.0.1:7758;
@@ -27,7 +27,7 @@ sudo service nginx start
 ```
 
 ### Create a _Python_ Module
-Ok, since `Nginx` is ready, now let's create a _Python_ module to handle the http request from Nginx.
+OK, since `Nginx` is ready, now let's create a _Python_ module to handle the http request from Nginx.
 
 ```console
 final@ubuntu1404: ~/skull_tests/test>skull workflow -add
