@@ -1,7 +1,7 @@
 ## Test
-Testing is important, every program cannot be trust without testing, and we also
-know the testing cannot cover 100% for all the code/functionality. So another
-important thing is define a proper goal for the testing, like coverage 75%, core
+Testing is important, programs cannot be trust without the testing, and we also
+know the testing cannot cover 100% for all the code/functionality. So in this situation,
+we need to define a proper goal for the testing, like coverage 75%, core
 methods/functionality must be tested.
 
 Basically, testing includes 4 major levels:
@@ -13,11 +13,11 @@ Basically, testing includes 4 major levels:
 Here, we will focus on the first two levels.
 
 ### Unit Test
-Currently only _Cpp_ Module/Service have native unit test support, for _Python_
+Currently only _Cpp_ Module and Service have native unit test support, for _Python_
 run _Funtional-Test_ instead.
 
 #### Cpp Module
-The test files is under `src/modules/$ModuleName/tests`, and let's see an
+The testing source files are under `src/modules/$ModuleName/tests`, and let's see an
 example of a _Cpp_ unit test:
 ```cpp
 #include <stdlib.h>
@@ -68,7 +68,7 @@ int main(int argc, char** argv)
 }
 ```
 
-The above test is mainly testing for the `TxnSharedData` since this one is the
+The above testing is mainly for the `TxnSharedData` since this one is the
 input/output of a module. So the flow is clear:
   1. Set the fake data in `TxnSharedData`
   1. Run module by calling `env.run()`
@@ -78,11 +78,11 @@ To run the unit test, run `skull build check` and `skull build valgrind-check`
 from your terminal.
 
 #### Cpp Service
-The test files is under `src/services/$ServiceName/tests`, and let's see an
+The testing source files are under `src/services/$ServiceName/tests`, and let's see an
 example of a _Cpp_ unit test:
 
 ```cpp
-nclude <stdlib.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <skullcpp/unittest.h>
@@ -122,8 +122,8 @@ int main(int argc, char** argv)
 }
 ```
 
-From above, this test case is testing one service api, the flow is as following:
-  1. Set a fake API request
+From above, this test case is to test one service API, the flow is listed below:
+  1. Set a fake API request message
   1. Run service by `utSvc.run(...)`
   1. Expect the API response is correct
 
@@ -131,16 +131,16 @@ To run the unit test, run `skull build check` and `skull build valgrind-check`
 from your terminal.
 
 ### Functional Test
-Functional Testing is the next level comparsion with unit test, which ignore the
-detail method functionality and focus on the overall program level Input/Output.
+Functional Testing is the next level compared with the unit test, it ignores the
+detailed method functionality and focus on the overall program level Input/Output.
 
-All the FT test cases are at `tests/cases`, by default there is a example test
+All the FT source files are at `tests/cases`, by default there is an example test
 case in `tests/cases/example`, the file `skull_ft_case.yml` is the entry, there
-are few **Tags** be used for the testing. Ok, let's see an example:
+are few **Tags** be used for the testing. OK, let's see an example:
 
 ```console
 ##
-# This is an exmaple FT case, feel free to modify/copy/add a new case based on it
+# This is an example FT case, feel free to modify/copy/add a new case based on it
 #
 # * Basic Tags
 #  'description' - Write description for this case
@@ -150,12 +150,12 @@ are few **Tags** be used for the testing. Ok, let's see an example:
 #  'post-verify' - Execute commands after 'verify'. Generally cleanup the environment
 #
 # * Basic Macros (Use these macros instead of write the absolute path)
-#  {COMMON} - This is standand for the '$project/tests/common' folder
-#  {RUN}    - This is standand for the '$project/tests/run/$caseName/' folder
-#  {CASE}   - This is standand for the '$project/tests/cases/$caseName' folder
+#  {COMMON} - This is standard for the '$project/tests/common' folder
+#  {RUN}    - This is standard for the '$project/tests/run/$caseName/' folder
+#  {CASE}   - This is standard for the '$project/tests/cases/$caseName' folder
 #
 # * Start Location
-#  When user run `skull build ft-check`, it will invoke the tests/Makefile to
+#  When users run `skull build ft-check`, it will invoke the tests/Makefile to
 #   execute the FT cases, and for each case, the framework will goto the
 #   '$project/tests/run/$caseName' folder first, then run the case
 #
