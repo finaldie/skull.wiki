@@ -150,9 +150,9 @@ are few **Tags** be used for the testing. OK, let's see an example:
 #  'post-verify' - Execute commands after 'verify'. Generally cleanup the environment
 #
 # * Basic Macros (Use these macros instead of write the absolute path)
-#  {COMMON} - This is standard for the '$project/tests/common' folder
-#  {RUN}    - This is standard for the '$project/tests/run/$caseName/' folder
-#  {CASE}   - This is standard for the '$project/tests/cases/$caseName' folder
+#  {COMMON} - This stands for the '$project/tests/common' folder
+#  {RUN}    - This stands for the '$project/tests/run/$caseName/' folder
+#  {CASE}   - This stands for the '$project/tests/cases/$caseName' folder
 #
 # * Start Location
 #  When users run `skull build ft-check`, it will invoke the tests/Makefile to
