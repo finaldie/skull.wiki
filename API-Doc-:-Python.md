@@ -65,6 +65,6 @@ After construct the request object, then call this API to parse it to a _WebOb_ 
 In case some users want to get the `environ` variable which be used for constructing the request object, this API would return that for the purpose.
 
 ### http.Response.getFullContent()
-After users handling all the logic, and want to construct a http response sending back to client, create the `http.Response` object, and add the http content, then call this API to get a full string http response content. Next call `txndata.append(data)` to send it back.
+After users handling all the logic, and want to construct a http response sending back to client, create the `http.Response` object, and add the http content, then call this API to get a full string of the http response content. Next, call `txndata.append(data)` to send it back.
 
 [1]: https://github.com/finaldie/skull/blob/master/src/user-py/share/module_http.py
