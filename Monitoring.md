@@ -5,10 +5,10 @@ Monitoring is a huge and complex works for us, in different level, we need total
 * Runtime Status
 
 ### Monitor Logs
-This is the original way for almost all the program, user can check the `$run/log/skull.log`, and do whatever they want for the analysis/monitoring.
+This is the original way for almost all the program, users can check the `$run/log/skull.log`, and do whatever they want for the analysis/monitoring.
 
 ### Monitor Counters
-By default _Skull_ program will bind port `7759` in _localhost_, user can fetch the counters which they defined and push them to some reporting dashboards/systems. Simply run `telnet localhost 7759`, then type `metrics` or `last`.
+By default _Skull_ program will bind port `7759` in _localhost_, users can fetch the counters they defined, and then push them to some reporting dashboards/systems. Simply run `telnet localhost 7759`, then type `metrics` or `last`.
 
 ```console
 final@ubuntu: ~>telnet 0 7759
@@ -46,7 +46,7 @@ skull.core.t.worker.worker-0.request: 2.000000
 ```
 
 ### Monitor Runtime Status
-This is another way to expose the _Skull-Engine_ status, these information are all the low-level status, user can use it to detect some system issues. Simply run `telnet localhost 7759`, then type `info`.
+This is another way to expose the _Skull-Engine_ status, the information is all low-level status, users can use it to detect some system issues. Simply run `telnet localhost 7759`, then type `info`.
 
 ```console
 final@ubuntu1404: ~/code/github/skull>telnet 0 7759
