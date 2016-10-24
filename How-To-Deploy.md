@@ -1,5 +1,5 @@
 ## How To Deploy
-Deployment is a next step after we pass the testing stage.
+Deployment is the next step after we passed the testing stage.
 
 ```console
 final@ubuntu1404: ~/code/github/skull>skull help deploy
@@ -8,7 +8,7 @@ usage:
 ```
 
 ### Deploy to Local
-Deploy to local means deploy the running environment to `run` folder in current project. It's easy for users to start a local manual testing. To deploy _Skull_ project, it's easy, just run:
+_Deploy to local_ means deploy the running environment to the `run` folder in current project. It's easy for users to start a local manual testing. To deploy _Skull_ project, it's easy, just run:
 ```console
 skull deploy
 ```
@@ -20,13 +20,13 @@ bin/  ChangeLog.md  etc/  lib/ 	log/  README.md  skull-config.yaml
 ```
 
 ### Deploy to Specific Location
-For production use case, user want to deploy it to a specific location, that's simple as well:
+For production use case, users want to deploy it to a specific location, that's simple as well:
 ```console
 skull deploy ./project
 ```
 
 ## Start Skull
-After deployment, user can start the project by `skull start`, details:
+After deployment, users can start the project by `skull start`, details:
 ```console
 final@ubuntu1404: ~/code/github/skull>skull help start
 usage:
