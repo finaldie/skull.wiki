@@ -13,12 +13,12 @@ Basically, testing includes 4 major levels:
 Here, we will focus on the first two levels.
 
 ### Unit Test
-Currently only _Cpp_ Module and Service have native unit test support, for _Python_
+Currently only `Cpp` Module and Service have native unit test support, for `Python`
 run _Funtional-Test_ instead.
 
 #### Cpp Module
 The testing source files are under `src/modules/$ModuleName/tests`, and let's see an
-example of a _Cpp_ unit test:
+example of a `Cpp` unit test:
 ```cpp
 #include <stdlib.h>
 
@@ -79,7 +79,7 @@ from your terminal.
 
 #### Cpp Service
 The testing source files are under `src/services/$ServiceName/tests`, and let's see an
-example of a _Cpp_ unit test:
+example of a `Cpp` unit test:
 
 ```cpp
 #include <stdlib.h>
