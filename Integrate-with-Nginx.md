@@ -27,7 +27,7 @@ sudo service nginx start
 ```
 
 ### Create a _Python_ Module
-OK, since `Nginx` is ready, now let's create a _Python_ module to handle the http request from Nginx.
+OK, since `Nginx` is ready, now let's create a `Python` module to handle the http request from Nginx.
 
 ```console
 final@ubuntu1404: ~/skull_tests/test>skull workflow -add
