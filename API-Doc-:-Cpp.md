@@ -13,7 +13,7 @@ All the _Cpp_ APIs are:
 
 ## Txn
 Header File: `skullcpp/txn.h`.<br>
-Besides `module_init` and `module_release`, all other `module_` callbacks will pass the `Txn` Object there as a parameter. Txn means the _Transaction_ object, which is used for:
+Besides `module_init` and `module_release`, all other `module_` callbacks will get the `Txn` Object as a parameter. Txn means the _Transaction_ object, which is used for:
 * Get/set transaction shared data
 * Identify the transaction status
 * Communicate with _Service_
