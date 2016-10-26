@@ -100,6 +100,7 @@ No one would care/adopt a program, if it has a bad system performance result, so
 * [API Doc - Cpp][7]
 * [API Doc - Python][8]
 * [Integrate with Nginx][9]
+* [Blog - Skull-Engine Released][10]
 
 [1]: https://developers.google.com/protocol-buffers/
 [2]: https://github.com/finaldie/final_libs
@@ -110,3 +111,4 @@ No one would care/adopt a program, if it has a bad system performance result, so
 [7]: https://github.com/finaldie/skull/wiki/API-Doc-:-Cpp
 [8]: https://github.com/finaldie/skull/wiki/API-Doc-:-Python
 [9]: https://github.com/finaldie/skull/wiki/Integrate-with-Nginx
+[10]: http://finaldie.com/blog/?p=338
