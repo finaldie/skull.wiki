@@ -4,11 +4,12 @@ know the testing cannot cover 100% for all the code/functionality. So in this si
 we need to define a proper goal for the testing, like coverage 75%, core
 methods/functionality must be tested.
 
-Basically, testing includes 4 major levels:
+Basically, testing includes some major levels:
 * Unit Test
 * Functional Test
 * Integration Test
 * E2E Test
+* Performance Test
 
 Here, we will focus on the first two levels.
 
