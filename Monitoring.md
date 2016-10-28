@@ -77,7 +77,7 @@ entities: total: 1 inactive: 0 entity_none: 0 entity_net: 1 entity_timer: 0 enti
 cpu_user: 0.05
 cpu_sys: 0.07
 cpu_user/sys: 0.68
-memory_rss(bytes): 7384
+memory_rss(KB): 7384
 swaps: 0
 page_faults: 0
 block_input: 0
