@@ -57,7 +57,7 @@ To create a basic skull project, we only need few steps:
 * `skull service --add` (optional)
 
 ## Play With It
-After you created above, by default the skull project is a echo-back server, you can play with it by running:
+After you created above, by default the _Skull_ project is a echo-back server, you can play with it by running:
 * `skull build`
 * `skull deploy`
 * `skull start`
