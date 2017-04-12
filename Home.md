@@ -22,8 +22,8 @@ Under this situation, _Skull_ was born to solve those kinds of problems. It's ba
 And, it provides the following key features for users who want to build a project easily:
 * Modular Development Environment
 * Project Management
-* Processize
-* Lockfree Environment
+* Workflow Based
+* Lock-Free Environment
 * Native Monitoring
 * Native Async Network IO
 * Native Background IO Job
