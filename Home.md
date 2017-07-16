@@ -28,7 +28,7 @@ And, it provides the following key features for users who want to build a projec
 * Native Async Network IO
 * Native Background IO Job
 * Native Timer
-* Multi-Language Support (**_C/C++_**, **_Python_**)
+* Multi-Languages Support (**_C/C++_**, **_Python_**)
 * Integrated with _Nginx_
 * Service Shareable
 * Basic Functional Test Environment provided
