@@ -15,7 +15,7 @@ After we have a project, we will need to modify the code/configuration again and
 Besides, it's hard for people to understand the complex program, especially when the code become more complex and huge, it's just like a big black box, and no one knows how it works, it would become un-maintainable since no one can see it clearly, even a basic workflow. Imagine that, how could a programmer figure out the basic workflow of a complex program without documentation in 5 minutes?
 
 Under this situation, _Skull_ was born to solve those kinds of problems. It's based on [Google Protobuf][1] and [Flibs][2], target to _Linux_ platform. _Skull_ is consist of 3 components:
- * **skull-core**
+ * **skull-engine**
  * **skull-runtime**
  * **skull-CLI**
 
