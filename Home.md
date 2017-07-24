@@ -16,7 +16,7 @@ Besides, it's hard for people to understand the complex program, especially when
 
 Under this situation, _Skull_ was born to solve those kinds of problems. It's based on [Google Protobuf][1] and [Flibs][2], target to _Linux_ platform. _Skull_ is consist of 3 components:
  * **skull-engine**
- * **skull-runtime**
+ * **skull-api**
  * **skull-CLI**
 
 And, it provides the following key features for users who want to build a project easily:
