@@ -1,5 +1,5 @@
 ## Install Skull
-As mentioned in **Introduction**, _Skull_ includes 3 majors parts: _skull-core_, _skull-apis_ and _skull-scripts_. To play with it, install _Skull_ first, then use _skull_ commands to create/manage a _Skull_ project.
+As mentioned in **Introduction**, _Skull_ includes 3 majors parts: _Engine_, _API_ and _CLI_. To play with it, install _Skull_ first, then use _skull_ commands to create/manage a _Skull_ project.
 
 ### Install Dependencies
 The example environment is _Ubuntu14.04_. (Tested on Ubuntu 12.04/14.04/16.04 and RHEL6.x, Raspberry OS)
