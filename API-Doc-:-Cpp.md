@@ -42,13 +42,13 @@ IOStatus iocall (const std::string& serviceName, const std::string& apiName, con
 IOStatus iocall (const std::string& serviceName, const std::string& apiName, const google::protobuf::Message& request, int bioIdx, ApiCB cb);
 ```
 
-Use these APIs to initiate a IO call to a service.
+Use these APIs to initiate a I/O call to a service.
 * When calling the `iocall` without `ApiCB` parameter, which means this is not a pending iocall, the workflow will continue run next module and won't pending on the iocall be finished.
 * When calling the `iocall` with `ApiCB` parameter, which means this is a pending iocall, the workflow won't run next until the iocall be finished, and the `ApiCB` will be triggered after that.
-* When calling the `iocall` with `ApiCB` and `bioIdx`, which means it's a pending iocall and it will be ran in a background IO thread(index is `bioIdx`). And for the `bioIdx`, the different value means:
-  - < 0 : Random pick up a background IO thread to run
+* When calling the `iocall` with `ApiCB` and `bioIdx`, which means it's a pending iocall and it will be ran in a background I/O thread(index is `bioIdx`). And for the `bioIdx`, the different value means:
+  - < 0 : Random pick up a background I/O thread to run
   - = 0 : Do not use background IO thread
-  - > 0 : Run on the index of background IO thread
+  - > 0 : Run on the index of background I/O thread
 
 Return value:
 The `IOStatus` be returned, and this is a enumeration type, handle it case by case:
@@ -56,7 +56,7 @@ The `IOStatus` be returned, and this is a enumeration type, handle it case by ca
 * ERROR_SRVNAME: The input service name is incorrect
 * ERROR_APINAME: The input api name is incorrect
 * ERROR_STATE: The `iocall` cannot be called here
-* ERROR_BIO: The `bioIdx` parameter cannot find a valid background IO thread
+* ERROR_BIO: The `bioIdx` parameter cannot find a valid background I/O thread
 * ERROR_SRVBUSY: Service is busy right now, try it later
 
 ## TxnData
