@@ -46,9 +46,9 @@ Use these APIs to initiate a I/O call to a service.
 * When calling the `iocall` without `ApiCB` parameter, which means this is not a pending iocall, the workflow will continue run next module and won't pending on the iocall be finished.
 * When calling the `iocall` with `ApiCB` parameter, which means this is a pending iocall, the workflow won't run next until the iocall be finished, and the `ApiCB` will be triggered after that.
 * When calling the `iocall` with `ApiCB` and `bioIdx`, which means it's a pending iocall and it will be ran in a background I/O thread(index is `bioIdx`). And for the `bioIdx`, the different value means:
-  - < 0 : Random pick up a background I/O thread to run
-  - = 0 : Do not use background IO thread
-  - > 0 : Run on the index of background I/O thread
+  - `< 0` : Random pick up a background I/O thread to run
+  - `= 0` : Do not use background IO thread
+  - `> 0` : Run on the index of background I/O thread
 
 Return value:
 The `IOStatus` be returned, and this is a enumeration type, handle it case by case:
