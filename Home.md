@@ -1,7 +1,7 @@
 - [Introduction](#introduction)
- - [Background](#background)
- - [Key Concepts](#key-concepts)
- - [Performance](#performance)
+  - [Background](#background)
+  - [Key Concepts](#key-concepts)
+- [Performance](#performance)
 - [Useful Links](#useful-links)
 
 ## Introduction
@@ -55,7 +55,7 @@ _Service_ is designed for managing the data, and provide a group of APIs to acce
 ### Example of a Skull Application
 [[images/skull_high_level.png|alt=skull high level]]
 
-### Performance
+## Performance
 No one would care/adopt a program, if it has a bad system performance result, so let's see how the _Skull_ performs.
 
 * Testing Environment<br>
@@ -68,28 +68,28 @@ No one would care/adopt a program, if it has a bad system performance result, so
 * Hard KPI
  * The response _Latency_ must be lower than **50** milliseconds
 
-#### Single Cpp Module
+### Single Cpp Module
 [[images/perf_cpp_module_only.png|alt=single cpp module]]
 
-#### A Cpp Module Calling a Service
+### A Cpp Module Calling a Service
 [[images/cpp_module_calling_service.png|alt=cpp module calling service]]
 
-#### A Cpp Module Calling a Service(With EndPoint)
+### A Cpp Module Calling a Service(With EndPoint)
 [[images/cpp_module_calling_service_ep.png|alt=cpp module calling service with ep]]
 
-#### Service Timer Job (Read)
+### Service Timer Job (Read)
 [[images/service_timer_job_read.png|alt=service timer job read]]
 
-#### Service Timer Job (Write)
+### Service Timer Job (Write)
 [[images/service_timer_job_write.png|alt=service timer job write]]
 
-#### Single Python Module
+### Single Python Module
 [[images/python_module_only.png|alt=python module only]]
 
-#### A Python Module Calling a Service
+### A Python Module Calling a Service
 [[images/python_module_calling_service.png|alt=python module calling service]]
 
-#### A Python Module Parsing Http Request
+### A Python Module Parsing Http Request
 [[images/python_module_http_parsing.png|alt=python module http parsing]]
 
 ## Useful Links
