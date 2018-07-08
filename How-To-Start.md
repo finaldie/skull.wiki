@@ -25,6 +25,9 @@ sudo make install
  * To disable `jemalloc`, use `make -j4 disable_jemalloc=true` to build it
  * For some _Linux_ Releases, we might need to use `CFLAGS`, `CXXFLAGS`, `LDFLAGS` to finish the build
 
+**More Options:**
+ * `-DSK_DUMP_CORE`: On some platform if we want to manual dump the backtrace when assertion failed, we can compile _Skull_ with this macro.
+
 After that, _Skull_ has installed into the system, type `skull` we would see:
 ```console
 final@ubuntu1404: ~>skull
